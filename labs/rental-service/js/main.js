@@ -25,7 +25,7 @@ async function initSearchPage() {
     if (!container) return;
 
     const status = document.getElementById('search-status');
-    container.textContent = 'Загрузка каталога…';
+    container.textContent = 'Загрузка каталога...';
     status.textContent = container.textContent;
     let properties;
     try {
