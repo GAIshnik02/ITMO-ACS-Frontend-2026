@@ -15,12 +15,6 @@ const router = jsonServer.router(dbFile);
 app.db = router.db;
 const pendingRegistrations = new Set();
 
-const pages = ['index.html', 'login.html', 'register.html', 'cabinet.html', 'property.html'];
-for (const file of [...pages, 'css/style.css', 'js/main.js']) {
-    app.get('/' + file, (req, res) => res.sendFile(path.join(__dirname, file)));
-}
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-
 app.use(jsonServer.bodyParser);
 app.use((req, res, next) => {
     const route = req.path;
@@ -30,7 +24,10 @@ app.use((req, res, next) => {
     // expose JSON Server's /db route or relation expansion on the public API.
     if (method === 'GET' && /^\/properties(?:\/\d+)?$/.test(route)) {
         req.url = route;
-        req.query = {};
+        const allowed = ['title_like', 'type', 'city', 'price_lte', '_sort', '_order', '_page', '_limit'];
+        req.query = Object.fromEntries(allowed
+            .filter(key => typeof query[key] === 'string')
+            .map(key => [key, query[key]]));
         return next();
     }
     if (method === 'POST' && (route === '/login' || route === '/register')) {

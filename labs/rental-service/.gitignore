@@ -1,2 +1,4 @@
 /db.json
 /.npm-cache/
+/node_modules/
+/dist/
