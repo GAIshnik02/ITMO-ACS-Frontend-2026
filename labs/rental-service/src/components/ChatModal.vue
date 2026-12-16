@@ -1,6 +1,6 @@
 <script setup>
-import { nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue';
-import { Modal } from 'bootstrap';
+import {nextTick, onMounted, onBeforeUnmount, ref, watch} from 'vue';
+import {Modal} from 'bootstrap';
 import {
   activeChatProperty, chatMessages, chatLoading, chatSending, chatError,
   sendChatMessage, clearChat
@@ -27,7 +27,7 @@ watch(activeChatProperty, async property => {
 watch(chatMessages, async () => {
   await nextTick();
   if (messagesElement.value) messagesElement.value.scrollTop = messagesElement.value.scrollHeight;
-}, { deep: true });
+}, {deep: true});
 
 onMounted(() => {
   modal = Modal.getOrCreateInstance(modalElement.value);
@@ -50,21 +50,27 @@ async function send() {
           <h2 class="h5 modal-title" id="chatModalLabel">Чат — {{ activeChatProperty?.title }}</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть чат"></button>
         </div>
-        <div ref="messagesElement" class="modal-body" role="log" aria-label="Переписка" tabindex="0" style="max-height: 60vh; overflow-y: auto">
+        <div ref="messagesElement" class="modal-body" role="log" aria-label="Переписка" tabindex="0"
+             style="max-height: 60vh; overflow-y: auto">
           <template v-if="chatMessages.length">
-            <div v-for="message in chatMessages" :key="message.id" class="mb-3 p-2 rounded" :class="message.from === 'me' ? 'chat-message-own text-end' : 'bg-body-tertiary'">
+            <div v-for="message in chatMessages" :key="message.id" class="mb-3 p-2 rounded"
+                 :class="message.from === 'me' ? 'chat-message-own text-end' : 'bg-body-tertiary'">
               <strong>{{ message.from === 'me' ? 'Вы' : message.name }}</strong>
               <p class="mb-1 small">{{ message.text }}</p>
               <small class="text-muted">{{ renderTime(message.time) }}</small>
             </div>
           </template>
-          <p v-else-if="!chatLoading && !chatError" class="text-muted text-center py-3">Пока нет сообщений. Напишите первым!</p>
+          <p v-else-if="!chatLoading && !chatError" class="text-muted text-center py-3">Пока нет сообщений. Напишите
+            первым!</p>
         </div>
         <div class="modal-footer">
           <p v-if="chatError" class="form-error text-danger mb-0 w-100" role="alert">{{ chatError }}</p>
           <label for="chat-input" class="visually-hidden">Сообщение арендодателю</label>
-          <input id="chat-input" v-model="input" class="form-control" type="text" maxlength="2000" placeholder="Написать сообщение..." @keydown.enter.prevent="send">
-          <button class="btn btn-primary" type="button" :disabled="chatSending || !input.trim()" @click="send">Отправить</button>
+          <input id="chat-input" v-model="input" class="form-control" type="text" maxlength="2000"
+                 placeholder="Написать сообщение..." @keydown.enter.prevent="send">
+          <button class="btn btn-primary" type="button" :disabled="chatSending || !input.trim()" @click="send">
+            Отправить
+          </button>
         </div>
       </div>
     </div>

@@ -1,15 +1,17 @@
 <script setup>
-import { computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { currentUser, signOut } from '../composables/useAuth';
-import { themePreference } from '../composables/useTheme';
-import { catalogSearch } from '../composables/useCatalogSearch';
+import {computed} from 'vue';
+import {useRoute, useRouter} from 'vue-router';
+import {currentUser, signOut} from '../composables/useAuth';
+import {themePreference} from '../composables/useTheme';
+import {catalogSearch} from '../composables/useCatalogSearch';
+
 const router = useRouter();
 const route = useRoute();
 const isCatalog = computed(() => route.path === '/');
 const isAuthPage = computed(() => route.path === '/login' || route.path === '/register');
 const isCabinet = computed(() => route.path === '/cabinet');
 const isProperty = computed(() => route.path.startsWith('/properties/'));
+
 function logout() {
   signOut();
   router.push('/');
@@ -20,9 +22,11 @@ function logout() {
   <header class="topbar">
     <div class="container topbar-inner">
       <RouterLink class="brand" to="/">Аренда жилья</RouterLink>
-      <form v-if="isCatalog" class="header-search" role="search" aria-label="Поиск объявлений" @submit.prevent="router.push('/')">
+      <form v-if="isCatalog" class="header-search" role="search" aria-label="Поиск объявлений"
+            @submit.prevent="router.push('/')">
         <label class="visually-hidden" for="search-query">Поиск по названию объекта</label>
-        <input id="search-query" v-model="catalogSearch" class="form-control" type="search" placeholder="Поиск по названию...">
+        <input id="search-query" v-model="catalogSearch" class="form-control" type="search"
+               placeholder="Поиск по названию...">
       </form>
       <nav aria-label="Основная навигация">
         <template v-if="!isAuthPage">

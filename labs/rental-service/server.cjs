@@ -31,13 +31,13 @@ app.use((req, res, next) => {
         return next();
     }
     if (method === 'POST' && (route === '/login' || route === '/register')) {
-        const { name, email, password, phone } = req.body || {};
+        const {name, email, password, phone} = req.body || {};
         if (typeof email !== 'string' || !/^\S+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
             typeof password !== 'string' || password.length < 6 || Buffer.byteLength(password) > 72 ||
             (route === '/register' && (typeof name !== 'string' || !name.trim()))) {
             return res.status(400).json('Проверьте имя, почту и пароль.');
         }
-        req.body = { email: email.trim().toLowerCase(), password };
+        req.body = {email: email.trim().toLowerCase(), password};
         req.query = {};
         if (route === '/register') {
             const key = req.body.email;
@@ -55,14 +55,14 @@ app.use((req, res, next) => {
     }
     if (route === '/messages' && (method === 'GET' || method === 'POST')) {
         const propertyId = method === 'GET' ? query.propertyId : req.body?.propertyId;
-        const property = router.db.get('properties').find({ id: Number(propertyId) }).value();
+        const property = router.db.get('properties').find({id: Number(propertyId)}).value();
         if (!property) return res.status(404).json('Объект не найден.');
         if (method === 'POST') {
             const text = req.body.text;
             if (typeof text !== 'string' || !text.trim() || text.length > 2000) {
                 return res.status(400).json('Введите сообщение длиной от 1 до 2000 символов.');
             }
-            req.body = { text: text.trim(), propertyId: property.id, from: 'me', time: new Date().toISOString() };
+            req.body = {text: text.trim(), propertyId: property.id, from: 'me', time: new Date().toISOString()};
         }
         req.propertyId = property.id;
         req.query = {};
@@ -81,13 +81,13 @@ app.use(auth);
 app.use((req, res, next) => {
     if (!req.claims) return next();
     const userId = Number(req.claims.sub);
-    const user = router.db.get('users').find({ id: userId }).value();
+    const user = router.db.get('users').find({id: userId}).value();
     if (!user) return res.status(401).json('Войдите в аккаунт.');
-    if (req.path === '/me') return res.json({ id: user.id, email: user.email, name: user.name });
+    if (req.path === '/me') return res.json({id: user.id, email: user.email, name: user.name});
     if (req.method === 'POST') {
         req.body.userId = userId;
     } else {
-        const params = new URLSearchParams({ userId });
+        const params = new URLSearchParams({userId});
         if (req.path === '/messages') params.set('propertyId', req.propertyId);
         req.url = req.path + '?' + params;
         // Express parsed the original query before the guards rewrote the URL.
